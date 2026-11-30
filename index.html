@@ -356,11 +356,13 @@
   .life-grid { display: grid; grid-template-columns: 1.25fr .75fr; gap: 48px; align-items: center; }
   @media (max-width: 860px) { .life-grid { grid-template-columns: 1fr; } }
   .life-media { position: relative; aspect-ratio: 16 / 9; overflow: hidden; border: 1px solid var(--line); background: linear-gradient(160deg, #14202e 0%, #0e1722 48%, #0a1119 100%); }
-  .life-media > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 1; }
-  .life-media .play-btn { width: 62px; height: 62px; }
-  .life-media .play-btn svg { width: 22px; height: 22px; }
-  .life-media__label { position: absolute; left: 22px; bottom: 20px; z-index: 2; color: #fff; font-family: var(--serif); font-size: 18px; letter-spacing: 2px; text-shadow: 0 1px 10px rgba(0,0,0,.65); }
-  .life-media__hint { position: absolute; right: 18px; top: 16px; z-index: 2; color: rgba(233,214,178,.92); font-size: 11px; letter-spacing: 1.5px; border: 1px solid rgba(201,168,106,.45); padding: 4px 10px; border-radius: 2px; }
+  .life-media > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center; z-index: 1; }
+  .life-media::after { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: linear-gradient(180deg, rgba(8,14,22,.08) 0%, transparent 45%, rgba(8,14,22,.26) 100%); }
+  .life-media .play-btn { width: 76px; height: 76px; z-index: 3; background: rgba(10,18,28,.58); border: 1px solid rgba(201,168,106,.9); color: #f0dfbe; box-shadow: 0 8px 30px rgba(0,0,0,.32), inset 0 0 0 5px rgba(201,168,106,.10); backdrop-filter: blur(6px); }
+  .life-media .play-btn svg { width: 24px; height: 24px; margin-left: 3px; }
+  .life-media .play-btn:hover { background: rgba(201,168,106,.26); }
+  .life-media__label { display: none; }
+  .life-media__hint { position: absolute; right: 18px; bottom: 18px; z-index: 3; color: #f2e3c6; font-size: 11px; letter-spacing: 1.5px; background: rgba(10,18,28,.72); border: 1px solid rgba(201,168,106,.5); padding: 6px 12px; border-radius: 2px; backdrop-filter: blur(6px); }
   .life-media video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; background: #000; z-index: 3; }
   .life-note h3 { font-family: var(--serif); font-size: 22px; letter-spacing: 2px; font-weight: 500; margin-bottom: 16px; }
   .life-note p { color: var(--text-dim); font-size: 14.5px; margin-bottom: 24px; }
@@ -433,7 +435,6 @@
       <p class="hero-name" data-en="Melody Lu <small>/ Marketing &amp; Communications Director · Conifer Hotel Sanya</small>">芦融融 <small>/ Melody Lu · 三亚康年酒店 市场传媒总监</small></p>
       <div class="hero-cta">
         <a class="btn btn-gold" href="#works" data-en="View Works">看作品</a>
-        <a class="btn btn-ghost" href="assets/resume-melody-lu.pdf" download data-en="Download Résumé (PDF)">下载 PDF 简历</a>
       </div>
     </div>
     <div class="hero-portrait">
@@ -547,12 +548,12 @@
 <section id="works">
   <div class="sec-head reveal"><span class="sec-index">04 / WORKS</span><h2 class="sec-title">精选作品</h2><div class="sec-line"></div></div>
   <div class="filter-bar reveal">
-    <button class="filter-btn" type="button" data-filter="all" aria-pressed="true" data-en="All<span class='f-count'>93</span>">全部<span class="f-count">93</span></button>
+    <button class="filter-btn" type="button" data-filter="all" aria-pressed="true" data-en="All<span class='f-count'>90</span>">全部<span class="f-count">90</span></button>
     <button class="filter-btn" type="button" data-filter="kn" aria-pressed="false" data-en="Conifer<span class='f-count'>16</span>">康年<span class="f-count">16</span></button>
     <button class="filter-btn" type="button" data-filter="ylg" aria-pressed="false" data-en="Guesthouse<span class='f-count'>5</span>">迎宾馆<span class="f-count">5</span></button>
     <button class="filter-btn" type="button" data-filter="hy" aria-pressed="false" data-en="Huayu &amp; Swissotel<span class='f-count'>12</span>">华宇&瑞士<span class="f-count">12</span></button>
-    <button class="filter-btn" type="button" data-filter="ld" aria-pressed="false" data-en="Primus<span class='f-count'>11</span>">绿地铂瑞<span class="f-count">11</span></button>
-    <button class="filter-btn" type="button" data-filter="team" aria-pressed="false" data-en="Team Works<span class='f-count'>49</span>">团队拍摄<span class="f-count">49</span></button>
+    <button class="filter-btn" type="button" data-filter="ld" aria-pressed="false" data-en="Primus<span class='f-count'>10</span>">绿地铂瑞<span class="f-count">10</span></button>
+    <button class="filter-btn" type="button" data-filter="team" aria-pressed="false" data-en="Team Works<span class='f-count'>47</span>">团队拍摄<span class="f-count">47</span></button>
   </div>
   <div class="wgroup" data-cat="kn">
     <div class="group-head reveal"><h3 data-en="Conifer · Posters">康年 · 海报</h3><span class="group-count" data-en="12 works">12 件</span></div>
@@ -645,13 +646,6 @@
     </div>
   </div>
 
-  <div class="wgroup" data-cat="ld">
-    <div class="group-head reveal"><h3 data-en="Primus · Moments Posts">绿地铂瑞 · 朋友圈展示</h3><span class="group-count" data-en="1 works">1 件</span></div>
-    <div class="mini-grid">
-      <figure class="mini" data-lb-src="assets/portfolio/img/ld-11.jpg" data-lb-title="朋友圈 · 01" data-lb-meta="三亚悦澜湾绿地铂瑞酒店 · 朋友圈展示" data-lb-title-en="Moments · 01" data-lb-meta-en="Primus Hotel Sanya · Moments Posts"><img src="assets/portfolio/img/ld-11.jpg" loading="lazy" alt="三亚悦澜湾绿地铂瑞酒店 朋友圈 · 01"><figcaption>01</figcaption></figure>
-    </div>
-  </div>
-
   <div class="wgroup" data-cat="team">
     <div class="group-head reveal"><h3 data-en="Team Shoots · Conifer">团队拍摄 · 康年</h3><span class="group-count" data-en="12 works">12 件</span></div>
     <div class="mini-grid">
@@ -679,19 +673,18 @@
   </div>
 
   <div class="wgroup" data-cat="team">
-    <div class="group-head reveal"><h3 data-en="Team Shoots · Huayu &amp; Swissotel">团队拍摄 · 华宇&瑞士</h3><span class="group-count" data-en="11 works">11 件</span></div>
+    <div class="group-head reveal"><h3 data-en="Team Shoots · Huayu &amp; Swissotel">团队拍摄 · 华宇&瑞士</h3><span class="group-count" data-en="10 works">10 件</span></div>
     <div class="mini-grid">
       <figure class="mini" data-lb-src="assets/portfolio/img/team-15.jpg" data-lb-title="团队 · 01" data-lb-meta="华宇&amp;瑞士 · 团队拍摄 · 团队拍摄" data-lb-title-en="Team · 01" data-lb-meta-en="Huayu Resort &amp; Swissotel · Team Shoots"><img src="assets/portfolio/img/team-15.jpg" loading="lazy" alt="华宇&瑞士 · 团队拍摄 团队 · 01"><figcaption>01</figcaption></figure>
-      <figure class="mini" data-lb-src="assets/portfolio/img/team-16.jpg" data-lb-title="团队 · 02" data-lb-meta="华宇&amp;瑞士 · 团队拍摄 · 团队拍摄" data-lb-title-en="Team · 02" data-lb-meta-en="Huayu Resort &amp; Swissotel · Team Shoots"><img src="assets/portfolio/img/team-16.jpg" loading="lazy" alt="华宇&瑞士 · 团队拍摄 团队 · 02"><figcaption>02</figcaption></figure>
-      <figure class="mini" data-lb-src="assets/portfolio/img/team-17.jpg" data-lb-title="团队 · 03" data-lb-meta="华宇&amp;瑞士 · 团队拍摄 · 团队拍摄" data-lb-title-en="Team · 03" data-lb-meta-en="Huayu Resort &amp; Swissotel · Team Shoots"><img src="assets/portfolio/img/team-17.jpg" loading="lazy" alt="华宇&瑞士 · 团队拍摄 团队 · 03"><figcaption>03</figcaption></figure>
-      <figure class="mini" data-lb-src="assets/portfolio/img/team-18.jpg" data-lb-title="团队 · 04" data-lb-meta="华宇&amp;瑞士 · 团队拍摄 · 团队拍摄" data-lb-title-en="Team · 04" data-lb-meta-en="Huayu Resort &amp; Swissotel · Team Shoots"><img src="assets/portfolio/img/team-18.jpg" loading="lazy" alt="华宇&瑞士 · 团队拍摄 团队 · 04"><figcaption>04</figcaption></figure>
-      <figure class="mini" data-lb-src="assets/portfolio/img/team-19.jpg" data-lb-title="团队 · 05" data-lb-meta="华宇&amp;瑞士 · 团队拍摄 · 团队拍摄" data-lb-title-en="Team · 05" data-lb-meta-en="Huayu Resort &amp; Swissotel · Team Shoots"><img src="assets/portfolio/img/team-19.jpg" loading="lazy" alt="华宇&瑞士 · 团队拍摄 团队 · 05"><figcaption>05</figcaption></figure>
-      <figure class="mini" data-lb-src="assets/portfolio/img/team-20.jpg" data-lb-title="团队 · 06" data-lb-meta="华宇&amp;瑞士 · 团队拍摄 · 团队拍摄" data-lb-title-en="Team · 06" data-lb-meta-en="Huayu Resort &amp; Swissotel · Team Shoots"><img src="assets/portfolio/img/team-20.jpg" loading="lazy" alt="华宇&瑞士 · 团队拍摄 团队 · 06"><figcaption>06</figcaption></figure>
-      <figure class="mini" data-lb-src="assets/portfolio/img/team-21.jpg" data-lb-title="团队 · 07" data-lb-meta="华宇&amp;瑞士 · 团队拍摄 · 团队拍摄" data-lb-title-en="Team · 07" data-lb-meta-en="Huayu Resort &amp; Swissotel · Team Shoots"><img src="assets/portfolio/img/team-21.jpg" loading="lazy" alt="华宇&瑞士 · 团队拍摄 团队 · 07"><figcaption>07</figcaption></figure>
-      <figure class="mini" data-lb-src="assets/portfolio/img/team-22.jpg" data-lb-title="团队 · 08" data-lb-meta="华宇&amp;瑞士 · 团队拍摄 · 团队拍摄" data-lb-title-en="Team · 08" data-lb-meta-en="Huayu Resort &amp; Swissotel · Team Shoots"><img src="assets/portfolio/img/team-22.jpg" loading="lazy" alt="华宇&瑞士 · 团队拍摄 团队 · 08"><figcaption>08</figcaption></figure>
-      <figure class="mini" data-lb-src="assets/portfolio/img/team-23.jpg" data-lb-title="团队 · 09" data-lb-meta="华宇&amp;瑞士 · 团队拍摄 · 团队拍摄" data-lb-title-en="Team · 09" data-lb-meta-en="Huayu Resort &amp; Swissotel · Team Shoots"><img src="assets/portfolio/img/team-23.jpg" loading="lazy" alt="华宇&瑞士 · 团队拍摄 团队 · 09"><figcaption>09</figcaption></figure>
-      <figure class="mini" data-lb-src="assets/portfolio/img/team-24.jpg" data-lb-title="团队 · 10" data-lb-meta="华宇&amp;瑞士 · 团队拍摄 · 团队拍摄" data-lb-title-en="Team · 10" data-lb-meta-en="Huayu Resort &amp; Swissotel · Team Shoots"><img src="assets/portfolio/img/team-24.jpg" loading="lazy" alt="华宇&瑞士 · 团队拍摄 团队 · 10"><figcaption>10</figcaption></figure>
-      <figure class="mini" data-lb-src="assets/portfolio/img/team-25.jpg" data-lb-title="团队 · 11" data-lb-meta="华宇&amp;瑞士 · 团队拍摄 · 团队拍摄" data-lb-title-en="Team · 11" data-lb-meta-en="Huayu Resort &amp; Swissotel · Team Shoots"><img src="assets/portfolio/img/team-25.jpg" loading="lazy" alt="华宇&瑞士 · 团队拍摄 团队 · 11"><figcaption>11</figcaption></figure>
+            <figure class="mini" data-lb-src="assets/portfolio/img/team-17.jpg" data-lb-title="团队 · 02" data-lb-meta="华宇&amp;瑞士 · 团队拍摄 · 团队拍摄" data-lb-title-en="Team · 02" data-lb-meta-en="Huayu Resort &amp; Swissotel · Team Shoots"><img src="assets/portfolio/img/team-17.jpg" loading="lazy" alt="华宇&瑞士 · 团队拍摄 团队 · 02"><figcaption>02</figcaption></figure>
+      <figure class="mini" data-lb-src="assets/portfolio/img/team-18.jpg" data-lb-title="团队 · 03" data-lb-meta="华宇&amp;瑞士 · 团队拍摄 · 团队拍摄" data-lb-title-en="Team · 03" data-lb-meta-en="Huayu Resort &amp; Swissotel · Team Shoots"><img src="assets/portfolio/img/team-18.jpg" loading="lazy" alt="华宇&瑞士 · 团队拍摄 团队 · 03"><figcaption>03</figcaption></figure>
+      <figure class="mini" data-lb-src="assets/portfolio/img/team-19.jpg" data-lb-title="团队 · 04" data-lb-meta="华宇&amp;瑞士 · 团队拍摄 · 团队拍摄" data-lb-title-en="Team · 04" data-lb-meta-en="Huayu Resort &amp; Swissotel · Team Shoots"><img src="assets/portfolio/img/team-19.jpg" loading="lazy" alt="华宇&瑞士 · 团队拍摄 团队 · 04"><figcaption>04</figcaption></figure>
+      <figure class="mini" data-lb-src="assets/portfolio/img/team-20.jpg" data-lb-title="团队 · 05" data-lb-meta="华宇&amp;瑞士 · 团队拍摄 · 团队拍摄" data-lb-title-en="Team · 05" data-lb-meta-en="Huayu Resort &amp; Swissotel · Team Shoots"><img src="assets/portfolio/img/team-20.jpg" loading="lazy" alt="华宇&瑞士 · 团队拍摄 团队 · 05"><figcaption>05</figcaption></figure>
+      <figure class="mini" data-lb-src="assets/portfolio/img/team-21.jpg" data-lb-title="团队 · 06" data-lb-meta="华宇&amp;瑞士 · 团队拍摄 · 团队拍摄" data-lb-title-en="Team · 06" data-lb-meta-en="Huayu Resort &amp; Swissotel · Team Shoots"><img src="assets/portfolio/img/team-21.jpg" loading="lazy" alt="华宇&瑞士 · 团队拍摄 团队 · 06"><figcaption>06</figcaption></figure>
+      <figure class="mini" data-lb-src="assets/portfolio/img/team-22.jpg" data-lb-title="团队 · 07" data-lb-meta="华宇&amp;瑞士 · 团队拍摄 · 团队拍摄" data-lb-title-en="Team · 07" data-lb-meta-en="Huayu Resort &amp; Swissotel · Team Shoots"><img src="assets/portfolio/img/team-22.jpg" loading="lazy" alt="华宇&瑞士 · 团队拍摄 团队 · 07"><figcaption>07</figcaption></figure>
+      <figure class="mini" data-lb-src="assets/portfolio/img/team-23.jpg" data-lb-title="团队 · 08" data-lb-meta="华宇&amp;瑞士 · 团队拍摄 · 团队拍摄" data-lb-title-en="Team · 08" data-lb-meta-en="Huayu Resort &amp; Swissotel · Team Shoots"><img src="assets/portfolio/img/team-23.jpg" loading="lazy" alt="华宇&瑞士 · 团队拍摄 团队 · 08"><figcaption>08</figcaption></figure>
+      <figure class="mini" data-lb-src="assets/portfolio/img/team-24.jpg" data-lb-title="团队 · 09" data-lb-meta="华宇&amp;瑞士 · 团队拍摄 · 团队拍摄" data-lb-title-en="Team · 09" data-lb-meta-en="Huayu Resort &amp; Swissotel · Team Shoots"><img src="assets/portfolio/img/team-24.jpg" loading="lazy" alt="华宇&瑞士 · 团队拍摄 团队 · 09"><figcaption>09</figcaption></figure>
+      <figure class="mini" data-lb-src="assets/portfolio/img/team-25.jpg" data-lb-title="团队 · 10" data-lb-meta="华宇&amp;瑞士 · 团队拍摄 · 团队拍摄" data-lb-title-en="Team · 10" data-lb-meta-en="Huayu Resort &amp; Swissotel · Team Shoots"><img src="assets/portfolio/img/team-25.jpg" loading="lazy" alt="华宇&瑞士 · 团队拍摄 团队 · 10"><figcaption>10</figcaption></figure>
     </div>
   </div>
 
@@ -706,7 +699,7 @@
   </div>
 
   <div class="wgroup" data-cat="team">
-    <div class="group-head reveal"><h3 data-en="Team Shoots · Primus">团队拍摄 · 绿地铂瑞</h3><span class="group-count" data-en="20 works">20 件</span></div>
+    <div class="group-head reveal"><h3 data-en="Team Shoots · Primus">团队拍摄 · 绿地铂瑞</h3><span class="group-count" data-en="19 works">19 件</span></div>
     <div class="mini-grid">
       <figure class="mini" data-lb-src="assets/portfolio/img/team-30.jpg" data-lb-title="团队 · 01" data-lb-meta="绿地铂瑞 · 团队拍摄 · 团队拍摄" data-lb-title-en="Team · 01" data-lb-meta-en="Primus Hotel Sanya · Team Shoots"><img src="assets/portfolio/img/team-30.jpg" loading="lazy" alt="绿地铂瑞 · 团队拍摄 团队 · 01"><figcaption>01</figcaption></figure>
       <figure class="mini" data-lb-src="assets/portfolio/img/team-31.jpg" data-lb-title="团队 · 02" data-lb-meta="绿地铂瑞 · 团队拍摄 · 团队拍摄" data-lb-title-en="Team · 02" data-lb-meta-en="Primus Hotel Sanya · Team Shoots"><img src="assets/portfolio/img/team-31.jpg" loading="lazy" alt="绿地铂瑞 · 团队拍摄 团队 · 02"><figcaption>02</figcaption></figure>
@@ -721,16 +714,15 @@
       <figure class="mini" data-lb-src="assets/portfolio/img/team-40.jpg" data-lb-title="团队 · 11" data-lb-meta="绿地铂瑞 · 团队拍摄 · 团队拍摄" data-lb-title-en="Team · 11" data-lb-meta-en="Primus Hotel Sanya · Team Shoots"><img src="assets/portfolio/img/team-40.jpg" loading="lazy" alt="绿地铂瑞 · 团队拍摄 团队 · 11"><figcaption>11</figcaption></figure>
       <figure class="mini" data-lb-src="assets/portfolio/img/team-41.jpg" data-lb-title="团队 · 12" data-lb-meta="绿地铂瑞 · 团队拍摄 · 团队拍摄" data-lb-title-en="Team · 12" data-lb-meta-en="Primus Hotel Sanya · Team Shoots"><img src="assets/portfolio/img/team-41.jpg" loading="lazy" alt="绿地铂瑞 · 团队拍摄 团队 · 12"><figcaption>12</figcaption></figure>
       <figure class="mini" data-lb-src="assets/portfolio/img/team-42.jpg" data-lb-title="团队 · 13" data-lb-meta="绿地铂瑞 · 团队拍摄 · 团队拍摄" data-lb-title-en="Team · 13" data-lb-meta-en="Primus Hotel Sanya · Team Shoots"><img src="assets/portfolio/img/team-42.jpg" loading="lazy" alt="绿地铂瑞 · 团队拍摄 团队 · 13"><figcaption>13</figcaption></figure>
-      <figure class="mini" data-lb-src="assets/portfolio/img/team-43.jpg" data-lb-title="团队 · 14" data-lb-meta="绿地铂瑞 · 团队拍摄 · 团队拍摄" data-lb-title-en="Team · 14" data-lb-meta-en="Primus Hotel Sanya · Team Shoots"><img src="assets/portfolio/img/team-43.jpg" loading="lazy" alt="绿地铂瑞 · 团队拍摄 团队 · 14"><figcaption>14</figcaption></figure>
-      <figure class="mini" data-lb-src="assets/portfolio/img/team-44.jpg" data-lb-title="团队 · 15" data-lb-meta="绿地铂瑞 · 团队拍摄 · 团队拍摄" data-lb-title-en="Team · 15" data-lb-meta-en="Primus Hotel Sanya · Team Shoots"><img src="assets/portfolio/img/team-44.jpg" loading="lazy" alt="绿地铂瑞 · 团队拍摄 团队 · 15"><figcaption>15</figcaption></figure>
-      <figure class="mini" data-lb-src="assets/portfolio/img/team-45.jpg" data-lb-title="团队 · 16" data-lb-meta="绿地铂瑞 · 团队拍摄 · 团队拍摄" data-lb-title-en="Team · 16" data-lb-meta-en="Primus Hotel Sanya · Team Shoots"><img src="assets/portfolio/img/team-45.jpg" loading="lazy" alt="绿地铂瑞 · 团队拍摄 团队 · 16"><figcaption>16</figcaption></figure>
-      <figure class="mini" data-lb-src="assets/portfolio/img/team-46.jpg" data-lb-title="团队 · 17" data-lb-meta="绿地铂瑞 · 团队拍摄 · 团队拍摄" data-lb-title-en="Team · 17" data-lb-meta-en="Primus Hotel Sanya · Team Shoots"><img src="assets/portfolio/img/team-46.jpg" loading="lazy" alt="绿地铂瑞 · 团队拍摄 团队 · 17"><figcaption>17</figcaption></figure>
-      <figure class="mini" data-lb-src="assets/portfolio/img/team-47.jpg" data-lb-title="团队 · 18" data-lb-meta="绿地铂瑞 · 团队拍摄 · 团队拍摄" data-lb-title-en="Team · 18" data-lb-meta-en="Primus Hotel Sanya · Team Shoots"><img src="assets/portfolio/img/team-47.jpg" loading="lazy" alt="绿地铂瑞 · 团队拍摄 团队 · 18"><figcaption>18</figcaption></figure>
-      <figure class="mini" data-lb-src="assets/portfolio/img/team-48.jpg" data-lb-title="团队 · 19" data-lb-meta="绿地铂瑞 · 团队拍摄 · 团队拍摄" data-lb-title-en="Team · 19" data-lb-meta-en="Primus Hotel Sanya · Team Shoots"><img src="assets/portfolio/img/team-48.jpg" loading="lazy" alt="绿地铂瑞 · 团队拍摄 团队 · 19"><figcaption>19</figcaption></figure>
-      <figure class="mini" data-lb-src="assets/portfolio/img/team-49.jpg" data-lb-title="团队 · 20" data-lb-meta="绿地铂瑞 · 团队拍摄 · 团队拍摄" data-lb-title-en="Team · 20" data-lb-meta-en="Primus Hotel Sanya · Team Shoots"><img src="assets/portfolio/img/team-49.jpg" loading="lazy" alt="绿地铂瑞 · 团队拍摄 团队 · 20"><figcaption>20</figcaption></figure>
+            <figure class="mini" data-lb-src="assets/portfolio/img/team-44.jpg" data-lb-title="团队 · 14" data-lb-meta="绿地铂瑞 · 团队拍摄 · 团队拍摄" data-lb-title-en="Team · 14" data-lb-meta-en="Primus Hotel Sanya · Team Shoots"><img src="assets/portfolio/img/team-44.jpg" loading="lazy" alt="绿地铂瑞 · 团队拍摄 团队 · 14"><figcaption>14</figcaption></figure>
+      <figure class="mini" data-lb-src="assets/portfolio/img/team-45.jpg" data-lb-title="团队 · 15" data-lb-meta="绿地铂瑞 · 团队拍摄 · 团队拍摄" data-lb-title-en="Team · 15" data-lb-meta-en="Primus Hotel Sanya · Team Shoots"><img src="assets/portfolio/img/team-45.jpg" loading="lazy" alt="绿地铂瑞 · 团队拍摄 团队 · 15"><figcaption>15</figcaption></figure>
+      <figure class="mini" data-lb-src="assets/portfolio/img/team-46.jpg" data-lb-title="团队 · 16" data-lb-meta="绿地铂瑞 · 团队拍摄 · 团队拍摄" data-lb-title-en="Team · 16" data-lb-meta-en="Primus Hotel Sanya · Team Shoots"><img src="assets/portfolio/img/team-46.jpg" loading="lazy" alt="绿地铂瑞 · 团队拍摄 团队 · 16"><figcaption>16</figcaption></figure>
+      <figure class="mini" data-lb-src="assets/portfolio/img/team-47.jpg" data-lb-title="团队 · 17" data-lb-meta="绿地铂瑞 · 团队拍摄 · 团队拍摄" data-lb-title-en="Team · 17" data-lb-meta-en="Primus Hotel Sanya · Team Shoots"><img src="assets/portfolio/img/team-47.jpg" loading="lazy" alt="绿地铂瑞 · 团队拍摄 团队 · 17"><figcaption>17</figcaption></figure>
+      <figure class="mini" data-lb-src="assets/portfolio/img/team-48.jpg" data-lb-title="团队 · 18" data-lb-meta="绿地铂瑞 · 团队拍摄 · 团队拍摄" data-lb-title-en="Team · 18" data-lb-meta-en="Primus Hotel Sanya · Team Shoots"><img src="assets/portfolio/img/team-48.jpg" loading="lazy" alt="绿地铂瑞 · 团队拍摄 团队 · 18"><figcaption>18</figcaption></figure>
+      <figure class="mini" data-lb-src="assets/portfolio/img/team-49.jpg" data-lb-title="团队 · 19" data-lb-meta="绿地铂瑞 · 团队拍摄 · 团队拍摄" data-lb-title-en="Team · 19" data-lb-meta-en="Primus Hotel Sanya · Team Shoots"><img src="assets/portfolio/img/team-49.jpg" loading="lazy" alt="绿地铂瑞 · 团队拍摄 团队 · 19"><figcaption>19</figcaption></figure>
     </div>
   </div>
-  <p class="works-note" data-en="93 graphic works, organized by hotel and category exactly as the source folders. Click any thumbnail to enlarge; full case studies and data available on request in interviews.">共 93 件平面作品，按酒店与类别分组呈现（与作品集源文件夹一一对应）。点击任一缩略图可放大查看；完整案例与数据可在面试时现场展开。</p>
+  <p class="works-note" data-en="90 graphic works, organized by hotel and category exactly as the source folders. Click any thumbnail to enlarge; full case studies and data available on request in interviews.">共 90 件平面作品，按酒店与类别分组呈现（与作品集源文件夹一一对应）。点击任一缩略图可放大查看；完整案例与数据可在面试时现场展开。</p>
 </section>
 
 <!-- ========== 影像 ========== -->
@@ -849,22 +841,20 @@
   <div class="life-grid reveal">
     <figure class="life-card" id="intro-card" data-video-src="assets/video/intro.mp4">
       <div class="life-media" id="intro-media">
-        <img src="assets/img/intro-poster.jpg" alt="" onerror="this.remove()">
+        <img src="assets/img/intro-poster-v2.jpg" alt="" onerror="this.remove()">
         <div class="gold-band" aria-hidden="true">
 <div class="gold-band__glow"></div>
 <div class="gold-band__line gold-band__line--1"><svg viewBox="0 0 2880 180" preserveAspectRatio="none"><path d="M0,110 C240,80 480,140 720,110 C960,80 1200,140 1440,110 C1680,80 1920,140 2160,110 C2400,80 2640,140 2880,110" fill="none" stroke="rgba(201,168,106,.30)" stroke-width="1.2"/></svg></div>
 <div class="gold-band__line gold-band__line--2"><svg viewBox="0 0 2880 180" preserveAspectRatio="none"><path d="M0,140 C240,112 480,168 720,140 C960,112 1200,168 1440,140 C1680,112 1920,168 2160,140 C2400,112 2640,168 2880,140" fill="none" stroke="rgba(201,168,106,.20)" stroke-width="1"/></svg></div>
 </div>
         <span class="life-media__hint" data-en="Vlog · Click to play">自我介绍视频 · 点击播放</span>
-        <span class="life-media__label" data-en="A short introduction to me">一段关于我的自我介绍</span>
         <button class="play-btn" type="button" aria-label="播放自我介绍视频"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></button>
       </div>
       <figcaption class="video-caption" data-en="<span class='wc-title'>Introduction Video</span><span class='wc-meta'>Self-intro · Vlog</span>"><span class="wc-title">自我介绍视频</span><span class="wc-meta">个人介绍 · Vlog</span></figcaption>
     </figure>
-    <div class="life-note" data-en="<h3>Off the clock</h3><p>Beyond the day job, there is a person behind the work. Press play on the short film next door, and consider us properly introduced.</p><a class='btn btn-ghost' href='life.html'>Elsewhere · Accounts &amp; Content →</a>">
+    <div class="life-note" data-en="<h3>Off the clock</h3><p>Beyond the day job, there is a person behind the work. Press play on the short film next door, and consider us properly introduced.</p>">
       <h3>工作之外</h3>
       <p>作品之外，也想让你认识做作品的这个人。点开左边这段影像，就算正式认识了。</p>
-      <a class="btn btn-ghost" href="life.html">在别处 · 账号与内容 →</a>
     </div>
   </div>
 </section>
@@ -901,7 +891,6 @@
   </div>
   <div class="reveal" style="display:flex;gap:18px;justify-content:center;flex-wrap:wrap">
     <a class="btn btn-gold" href="mailto:384364503@qq.com" data-en="Write to Me">给我写信</a>
-    <a class="btn btn-ghost" href="assets/resume-melody-lu.pdf" download data-en="Download Résumé (PDF)">下载 PDF 简历</a>
   </div>
 </section>
 
